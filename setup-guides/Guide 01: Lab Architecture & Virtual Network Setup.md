@@ -1,23 +1,23 @@
-# Guide 01: VirtualBox Isolation & Wazuh SIEM Deployment
+# Guide 01: Lab Architecture & Virtual Network Setup
 
-This guide documents building the foundational homelab infrastructure in Oracle VirtualBox, configuring isolated inter-VM networking, deploying an all-in-one Wazuh SIEM/XDR server on Kali Linux (`v4.14.11`), and performing an offline agent enrollment for the Windows endpoint (`Win-DC01`).
+This guide documents building the foundational SOC & Threat Detection homelab infrastructure in Oracle VirtualBox, configuring isolated inter-VM networking (`192.168.56.0/24`), deploying an all-in-one Wazuh SIEM/XDR server (`v4.14.11`) on Kali Linux, and performing an offline agent enrollment for the Windows Server 2025 endpoint (`Win-DC01` / `Company.local`).
 
 ## 🎯 Objectives
-* **Configure isolated VirtualBox networking (`192.168.56.0/24`)** so attack simulations and telemetry remain contained within the lab environment.
+* **Isolate virtual machines on a dedicated hypervisor network (`192.168.56.0/24`)** so adversary simulations (`nmap`, `netexec`, `smbclient`, `msfvenom`) and telemetry remain contained within the lab environment.
 * **Allocate appropriate compute resources** for stable SIEM indexing and endpoint monitoring.
-* **Deploy the Wazuh Manager, Indexer, and Dashboard** on Kali Linux.
-* **Enroll the Windows endpoint offline** by hosting the Wazuh Agent MSI installer locally over HTTP.
+* **Deploy and configure an all-in-one Wazuh Manager, Indexer, and Dashboard** on Kali Linux.
+* **Enroll the Windows endpoint (`Win-DC01`) offline** by hosting the Wazuh Agent MSI installer locally over HTTP, preparing the host for Active Directory (`Company.local`) and Sysmon instrumentation in subsequent guides.
 
 ---
 
-## 🖥️ Step 1: VirtualBox Architecture & Resource Allocation
+## 🏗️ Step 1: Lab Architecture & Resource Allocation
 
-To keep the Wazuh Indexer and Dashboard responsive while running live endpoint telemetry, resources are split across two virtual machines connected via a **Host-Only Adapter** (`192.168.56.0/24`):
+All virtual machines run inside Oracle VirtualBox on an isolated Host-Only Network (`192.168.56.0/24`) with clean baseline snapshots saved prior to testing:
 
-| VM Hostname | Role | Operating System | RAM Allocated | Network Configuration |
+| VM Role | Hostname / OS | Allocated RAM | Network Configuration | Key Services & Tools |
 | :--- | :--- | :--- | :--- | :--- |
-| **`kali`** | SIEM Server & Red Team Node | Kali Linux | 6 GB | Host-Only (`192.168.56.101`) + Temporary NAT (for package downloads) |
-| **`Win-DC01`** | Monitored Endpoint | Windows Server 2025 | 4 GB | Host-Only (`192.168.56.10`) |
+| **SIEM Server & Red Team Node** | `kali` (Kali Linux) | 6 GB | Host-Only (`192.168.56.101`) + Temporary NAT (for package downloads) | Wazuh Manager, Indexer & Dashboard (`v4.14.11`), `nmap`, `netexec`, `smbclient`, `msfvenom` |
+| **Domain Controller / Monitored Endpoint** | `Win-DC01` (Windows Server 2025) | 4 GB | Host-Only (`192.168.56.10`) | Active Directory (`Company.local`), DNS, Wazuh Agent, Microsoft Sysmon |
 
 ### Network & Snapshot Setup
 1. **Configure VirtualBox Network Adapters:**
@@ -26,7 +26,7 @@ To keep the Wazuh Indexer and Dashboard responsive while running live endpoint t
 2. **Verify Static IP Addressing:**
    * Confirm `kali` holds `192.168.56.101` (`ip -br a`) and `Win-DC01` holds `192.168.56.10` (`ipconfig`).
 3. **Capture Clean Baseline Snapshots:**
-   * Capture a fresh snapshot immediately after OS configuration and prior to agent enrollment so the lab can be rolled back cleanly after testing.
+   * Capture a fresh snapshot immediately after OS configuration and prior to agent enrollment so the lab can be rolled back cleanly after offensive testing.
 
 > 📸 **[SCREENSHOT PLACEHOLDER 1: VirtualBox Network Settings & `ip -br a` / `ipconfig` Output]**
 > *(Capture VirtualBox Host-Only adapter settings alongside terminal verification of `192.168.56.101` and `192.168.56.10`.)*
@@ -101,7 +101,11 @@ Because `Win-DC01` is isolated from the external internet, the Wazuh Windows Age
 
 4. **Download and install the agent on `Win-DC01`:** Open **PowerShell as Administrator** on `Win-DC01` and run:
    ```powershell
-   Invoke-WebRequest -Uri "http://192.168.56" -OutFile "C:\wazuh-agent.msi"
+   $ip = "192.168.56.101"
+   $port = "8000"
+   $file = "wazuh-agent.msi"
+   Invoke-WebRequest -Uri "http://${ip}:${port}/${file}" -OutFile "C:\wazuh-agent.msi"
+
    msiexec.exe /i C:\wazuh-agent.msi /q WAZUH_MANAGER="192.168.56.101" WAZUH_AGENT_NAME="Win-DC01"
    Start-Sleep -Seconds 15
    NET START WazuhSvc
@@ -123,8 +127,5 @@ Because `Win-DC01` is isolated from the external internet, the Wazuh Windows Age
 * **Matching VirtualBox Host-Only Virtual Switches:** Both `kali` and `Win-DC01` must be attached to the exact same Host-Only adapter name in VirtualBox; otherwise, ARP requests fail with `Destination Host Unreachable`.
 * **Service Startup After VM Reboot:** If `Win-DC01` logs `Unable to connect to '192.168.56.101:1514/tcp': No connection could be made because the target machine actively refused it`, verify that `wazuh-manager` is running on Kali (`sudo systemctl start wazuh-manager`) and bound to `0.0.0.0:1514`.
 
-   ```bash
-   sudo nmcli con mod "Wired connection 1" ipv4.method auto ipv4.addresses ""
-   sudo nmcli con up "Wired connection 1"
 
 
