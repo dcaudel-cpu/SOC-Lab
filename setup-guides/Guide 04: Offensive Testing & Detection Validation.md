@@ -87,6 +87,11 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "UpdaterService"
 
 ---
 
+**Post-Test Cleanup & Environment Restoration:**
+* Removed dropped binaries (`update_patch.exe`, `test_drop.exe`) from `C:\Users\Public\` and deleted the `UpdaterService` `HKCU\...\Run` registry key.
+* Reverted the `internal-portal.company.local` entry in `C:\Windows\System32\drivers\etc\hosts` (confirming a restoration `Rule 550` FIM checksum alert).
+* Terminated the temporary Python HTTP listener and deleted staged payloads (`nmap_dc01.txt`, `passwords.txt`, `update_patch.exe`) on Kali Linux.
+
 ## 📝 Key Lessons Learned
 1. **Defense-in-Depth Validation:** Testing against Windows Server 2025 demonstrated how enforced SMBv3/NTLMv2 signing blocks legacy attack tools, while Windows Defender + Sysmon + Wazuh FIM provide layered prevention and detection.
 2. **High-Fidelity Detections Across Telemetry Sources:** Sysmon Event IDs `1` and `11` alongside real-time FIM (`syscheck`) mapped directly to high-signal Wazuh rules (`92207`, `92213`, `550`), catching payload drops in `C:\Users\Public\` and `hosts` file tampering immediately.
