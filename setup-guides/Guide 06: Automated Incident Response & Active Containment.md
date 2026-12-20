@@ -61,7 +61,7 @@ Transition from passive detection to **automated incident response (SOAR-style c
 2. **Observe Automated Firewall Containment:**
    `netexec` initially resolves the SMB banner for `DC-COMPANY`, then immediately stalls with connection timeouts (`Connection Error: The NETBIOS connection with the remote host timed out`) as Windows Defender Firewall drops all subsequent packets from `192.168.56.101`.
 
-<img width="1657" height="900" alt="06-01-netexec-smb-bruteforce-blocked png" src="https://github.com/user-attachments/assets/f41f491b-0b5a-48dd-a871-c2bd4a789bdc" />
+   <!-- SCREENSHOT 1: Kali terminal showing netexec SMB brute-force blocked with NETBIOS connection timeouts -->
 
 ---
 
@@ -71,7 +71,7 @@ Transition from passive detection to **automated incident response (SOAR-style c
    * Navigate to **Explore > Threat Hunting** in the Wazuh Dashboard and filter for `rule.id:(60122 OR 60204)`.
    * Because blocking the Wazuh Manager's IP (`192.168.56.101`) temporarily pauses agent log shipping on port `1514`, buffered Windows `Event ID 4625` alerts flush into the dashboard once the 300-second block expires or is cleared.
 
-   <!-- SCREENSHOT 1: Wazuh Threat Hunting filtered by rule.id:(60122 OR 60204) showing Event ID 4625 alerts -->
+   <!-- SCREENSHOT 2: Wazuh Threat Hunting filtered by rule.id:(60122 OR 60204) showing Event ID 4625 alerts -->
 
 2. **Verify Dynamic Windows Defender Firewall Rules on `Win-DC01`:**
    * Open **PowerShell as Administrator** on `Win-DC01` and confirm Wazuh created dynamic Inbound and Outbound block rules for `192.168.56.101`:
@@ -79,7 +79,7 @@ Transition from passive detection to **automated incident response (SOAR-style c
    Get-NetFirewallRule -DisplayName "*WAZUH*" | Select-Object DisplayName, Enabled, Action, Direction
    ```
 
-   <!-- SCREENSHOT 2: PowerShell output showing WAZUH ACTIVE RESPONSE Inbound/Outbound Block rules -->
+   <!-- SCREENSHOT 3: PowerShell output showing WAZUH ACTIVE RESPONSE Inbound/Outbound Block rules -->
 
 3. **Verify Local Active Response Execution Logs on `Win-DC01`:**
    * Inspect `active-responses.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
@@ -87,7 +87,7 @@ Transition from passive detection to **automated incident response (SOAR-style c
    Select-String -Path "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Pattern "netsh.exe" | Select-Object -Last 6 | ForEach-Object { $_.Line -replace '\{.*\}', '' }
    ```
 
-   <!-- SCREENSHOT 3: PowerShell output of active-responses.log showing netsh.exe add/delete entries -->
+   <!-- SCREENSHOT 4: PowerShell output of active-responses.log showing netsh.exe add/delete entries -->
 
 ---
 
@@ -105,12 +105,12 @@ Transition from passive detection to **automated incident response (SOAR-style c
    ping -c 2 192.168.56.10
    ```
 
-   <!-- SCREENSHOT 4: Kali terminal showing successful ping replies from 192.168.56.10 -->
+   <!-- SCREENSHOT 5: Kali terminal showing successful ping replies from 192.168.56.10 -->
 
 3. **Confirm Active Response Audit Events in Wazuh Dashboard:**
    * In **Explore > Threat Hunting**, filter by `rule.groups:"active_response"` to verify the full detection-to-containment audit trail in the SIEM.
 
-   <!-- SCREENSHOT 5: Wazuh Threat Hunting filtered by rule.groups:"active_response" -->
+   <!-- SCREENSHOT 6: Wazuh Threat Hunting filtered by rule.groups:"active_response" -->
 
 ---
 
