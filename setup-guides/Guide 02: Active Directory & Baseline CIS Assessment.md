@@ -97,8 +97,8 @@ Because `Win-DC01` resides on an isolated VirtualBox Host-Only network (`192.168
    ```
    *(Expected output: `INFO: (1951): Analyzing event log: 'Microsoft-Windows-Sysmon/Operational'.`)*
 
-> 📸 **[SCREENSHOT PLACEHOLDER 3: `ossec.conf` Channel Entry & `ossec.log` Verification]**
-> *(Capture the `Select-String` output confirming `WazuhSvc` is actively analyzing `Microsoft-Windows-Sysmon/Operational`.)*
+> <img width="1456" height="719" alt="image" src="https://github.com/user-attachments/assets/771a926d-0d46-4be2-ae24-541f31392a60" />
+
 
 ---
 
