@@ -118,8 +118,8 @@ Wazuh SCA scans run periodically by default, so restarting the Windows agent for
    * Navigate to **Configuration Assessment** (or **Modules > Security Configuration Assessment**) and select **`Win-DC01`**.
    * Confirm that the previously failed CIS checks for **Password Policy**, **Account Lockout**, and **Anonymous Access / LAN Manager Authentication** now show as **Passed**, increasing the overall benchmark score above the **27% baseline**.
 
-<!-- Replace with your GitHub screenshot once uploaded -->
-<!-- <img width="1689" height="816" alt="05 - Improved CIS SCA Score" src="YOUR_GITHUB_IMAGE_URL" /> -->
+<img width="1703" height="748" alt="image" src="https://github.com/user-attachments/assets/9665bc81-451d-40be-970c-c462e5b1c9fb" />
+
 
 ---
 
