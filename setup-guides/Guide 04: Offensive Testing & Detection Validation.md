@@ -51,7 +51,8 @@ for p in $(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.local
 **Wazuh SIEM Detection Verified:**
 * **Wazuh Rule `60122` (Level 5):** *Logon Failure - Unknown user or bad password* (4 consecutive alerts logged, capturing Windows **Event ID 4625**, `Logon Type 3`, and attacker IP `192.168.56.101`).
 
-<img width="1713" height="1252" alt="04- Wazuh Detection of failed attempts" src="https://github.com/user-attachments/assets/32bb294b-8d0b-4dfa-bc6c-9366e886e6a0" />
+<img width="1699" height="728" alt="image" src="https://github.com/user-attachments/assets/21cb0868-3bdb-405a-96b6-b0f1f4bee58d" />
+
 
 ---
 
