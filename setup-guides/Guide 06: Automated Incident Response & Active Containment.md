@@ -87,10 +87,12 @@ Transition from passive detection to **automated incident response (SOAR-style c
 3. **Verify Local Active Response Execution Logs on `Win-DC01`:**
    * Inspect `active-responses.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
    ```powershell
-   Select-String -Path "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Pattern "netsh.exe" | Select-Object -Last 6 | ForEach-Object { $_.Line -replace '\{.*\}', '' }
+  Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "active-response|netsh" | Select-Object -Last 10
+  
    ```
 
-   <!-- SCREENSHOT 4: PowerShell output of active-responses.log showing netsh.exe add/delete entries -->
+<img width="1661" height="632" alt="Screenshot 2026-12-20 173702" src="https://github.com/user-attachments/assets/d213758f-84a4-4cba-9656-12639eb2e72e" />
+
 
 ---
 
