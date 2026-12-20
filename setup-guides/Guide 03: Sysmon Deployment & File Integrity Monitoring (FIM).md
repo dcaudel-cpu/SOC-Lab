@@ -98,9 +98,9 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
 ## 📋 Step 3: Review Security Configuration Assessment (SCA) Baselines
 
 1. **Navigate to SCA in the Wazuh Dashboard:** Go to **Configuration Assessment** (or **Modules > Security Configuration Assessment**) and select the `Win-DC01` agent.
-2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**25% baseline score** — 103 passed, 295 failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
+2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**27% baseline score** — XX passed, XX failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
 
-> <img width="1707" height="1153" alt="CIS Microsoft Windows Server 2025 Baseline Score (25%)" src="https://github.com" />
+<img width="1689" height="816" alt="image" src="https://github.com/user-attachments/assets/ddeedf40-9577-4843-bef7-51542797082d" />
 
 ---
 
