@@ -90,7 +90,8 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
    New-Item -Path "C:\Users\Administrator\Desktop\fim-test.txt" -ItemType File -Value "Wazuh FIM Test"
    ```
 
-> <img width="1699" height="759" alt="image" src="https://github.com" />
+<img width="1699" height="759" alt="Screenshot 2026-12-19 214945" src="https://github.com/user-attachments/assets/312f7940-6ccf-44f2-a16b-0399baa23cf3" />
+
 
 ---
 
@@ -99,7 +100,8 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
 1. **Navigate to SCA in the Wazuh Dashboard:** Go to **Configuration Assessment** (or **Modules > Security Configuration Assessment**) and select the `Win-DC01` agent.
 2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**27% baseline score** — 109 passed, 289 failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
 
-<img width="1689" height="816" alt="image" src="https://github.com" />
+<img width="1689" height="816" alt="image" src="https://github.com/user-attachments/assets/4bf17fa2-896f-4e34-9994-2b6347693014" />
+
 
 ---
 
