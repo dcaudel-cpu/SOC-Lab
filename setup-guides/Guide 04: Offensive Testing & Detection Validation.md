@@ -81,7 +81,8 @@ Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n192.168.56.1
 * **Wazuh Rule `550` (Level 7):** *Integrity checksum changed* (Real-time FIM `syscheck` alert triggered by modifying `C:\Windows\System32\drivers\etc\hosts`).
 * **Tuning Observation:** Identified `Rule 61640` (*Sysmon - Suspicious Process - explorer.exe*, Level 12) firing on benign Explorer activity—flagged as a candidate for allowlist tuning.
 
-<img width="3423" height="1173" alt="04- Alert on Wazuh " src="https://github.com/user-attachments/assets/ad4ff909-4e8e-4fd0-96ef-0eebc68a8860" />
+<img width="3397" height="1156" alt="image" src="https://github.com/user-attachments/assets/69ef5c28-9bc9-42f8-ad65-854f07d5ca1e" />
+
 
 ---
 
