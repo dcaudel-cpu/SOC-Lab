@@ -43,8 +43,8 @@ Because `Win-DC01` resides on an isolated VirtualBox Host-Only network (`192.168
    python3 -m http.server 8000
    ```
 
-> 📸 **[SCREENSHOT PLACEHOLDER 1: Staged Sysmon Files & Python HTTP Server on Kali]**
-> *(Capture `ls -lh ~/sysmon` showing `Sysmon64.exe` and `sysmonconfig-export.xml` alongside the active HTTP server on port 8000.)*
+> <img width="1583" height="1086" alt="image" src="https://github.com/user-attachments/assets/5d72fb6e-c95c-4534-b359-92ab3166f96e" />
+
 
 ---
 
