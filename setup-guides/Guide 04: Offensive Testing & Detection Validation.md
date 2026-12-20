@@ -1,6 +1,6 @@
 # Guide 04: Offensive Testing & Detection Validation (Kali Linux -> Win-DC01)
 
-**Date:** November 20, 2026  
+**Date:** December 19, 2026  
 **Attacker Machine:** Kali Linux (`192.168.56.101`)  
 **Target Machine:** `Win-DC01` / `DC-COMPANY` (`Company.local` – `192.168.56.10`)  
 **SIEM Platform:** Wazuh (with Sysmon & Real-Time FIM `syscheck`)
@@ -37,7 +37,7 @@ netexec smb 192.168.56.10 -u '' -p '' --shares
 **Commands Executed (Kali):**
 ```bash
 printf 'Password123!\nWelcome2026!\nWinter2026!\nAdmin1234\n' > passwords.txt
-for p in \$(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.local\\Administrator%\$p"; done
+for p in $(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.local\\Administrator%$p"; done
 ```
 
 **Troubleshooting & Protocol Note:**
@@ -47,7 +47,7 @@ for p in \$(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.loca
 <img width="1605" height="562" alt="04 - Hydra PW Attempts" src="https://github.com/user-attachments/assets/e4a76cca-21f3-49d0-a69c-f7ed25124953" />
 
 **Wazuh SIEM Detection Verified:**
-* **Wazuh Rule `60122` (Level 5):** *Logon Failure - Unknown user or bad password* (4 consecutive alerts logged between `23:06:32` and `23:06:38`, capturing Windows **Event ID 4625**, `Logon Type 3`, and attacker IP `192.168.56.101`).
+* **Wazuh Rule `60122` (Level 5):** *Logon Failure - Unknown user or bad password* (4 consecutive alerts logged, capturing Windows **Event ID 4625**, `Logon Type 3`, and attacker IP `192.168.56.101`).
 
 <img width="1713" height="1252" alt="04- Wazuh Detection of failed attempts" src="https://github.com/user-attachments/assets/32bb294b-8d0b-4dfa-bc6c-9366e886e6a0" />
 
@@ -72,6 +72,7 @@ Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n192.168.56.1
 * **Endpoint Prevention:** Windows Defender immediately detected and quarantined `update_patch.exe` upon download.
 * **Wazuh Rule `92207` (Level 12):** *Executable file dropped in Users\Public folder* (`Sysmon Event ID 11`).
 * **Wazuh Rule `92213` (Level 15):** *Executable file dropped in folder commonly used by malware* (Critical-severity Sysmon detection).
+* **Wazuh Rule `550` (Level 7):** *Integrity checksum changed* (Real-time FIM `syscheck` alert triggered by modifying `C:\Windows\System32\drivers\etc\hosts`).
 * **Tuning Observation:** Identified `Rule 61640` (*Sysmon - Suspicious Process - explorer.exe*, Level 12) firing on benign Explorer activity—flagged as a candidate for allowlist tuning.
 
 <img width="3423" height="1173" alt="04- Alert on Wazuh " src="https://github.com/user-attachments/assets/ad4ff909-4e8e-4fd0-96ef-0eebc68a8860" />
