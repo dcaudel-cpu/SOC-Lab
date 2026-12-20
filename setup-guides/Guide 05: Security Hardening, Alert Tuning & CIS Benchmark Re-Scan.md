@@ -102,6 +102,9 @@ During Guide 04 Phase 1, `netexec` confirmed that while SMBv1 was disabled and S
 
 ---
 
+<img width="1461" height="407" alt="image" src="https://github.com/user-attachments/assets/fc1f2799-59fa-43bc-82d5-230949b41a64" />
+
+
 ## 📊 Step 4: Trigger SCA Re-Scan & Verify Compliance Gain
 
 Wazuh SCA scans run periodically by default, so restarting the Windows agent forces an immediate policy re-evaluation against the **CIS Microsoft Windows Server 2025 Benchmark**.
