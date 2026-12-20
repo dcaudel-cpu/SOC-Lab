@@ -128,8 +128,8 @@ By default, Wazuh evaluates routine Sysmon telemetry at **Level 0** (below the d
 
 4. **Verify Sysmon alerts in the Wazuh Dashboard:** Open **Threat Hunting** (or **Security Events**) in the Wazuh web interface (`https://192.168.56.101`) and filter by `rule.id: 100100` to confirm process creation telemetry from `Win-DC01` is populating.
 
-> 📸 **[SCREENSHOT PLACEHOLDER 4: Sysmon Process Creation Alerts (`Rule 100100`) in Wazuh Dashboard]**
-> *(Capture the Wazuh Threat Hunting dashboard displaying live `Rule 100100` Sysmon Process Creation events from `Win-DC01`.)*
+> <img width="1705" height="761" alt="image" src="https://github.com/user-attachments/assets/45ea44e9-171e-4393-957f-9121de8f504d" />
+
 
 ---
 
