@@ -28,8 +28,13 @@ All virtual machines run inside Oracle VirtualBox on an isolated Host-Only Netwo
 3. **Capture Clean Baseline Snapshots:**
    * Capture a fresh snapshot immediately after OS configuration and prior to agent enrollment so the lab can be rolled back cleanly after offensive testing.
 
-> 📸 **[SCREENSHOT PLACEHOLDER 1: VirtualBox Network Settings & `ip -br a` / `ipconfig` Output]**
-> *(Capture VirtualBox Host-Only adapter settings alongside terminal verification of `192.168.56.101` and `192.168.56.10`.)*
+> <img width="1568" height="268" alt="image" src="https://github.com/user-attachments/assets/cee253f5-b7b5-4f90-8d74-05148ca10acf" />
+
+<img width="1572" height="407" alt="image" src="https://github.com/user-attachments/assets/e157661f-e1bb-4e10-a11b-1abbe7fc1255" />
+
+
+><img width="969" height="624" alt="image" src="https://github.com/user-attachments/assets/3500c73a-05d5-45e1-93ae-3bf55541fa7a" />
+
 
 ---
 
@@ -58,8 +63,11 @@ All virtual machines run inside Oracle VirtualBox on an isolated Host-Only Netwo
    sudo bash /usr/share/wazuh-indexer/plugins/opensearch-security/tools/wazuh-passwords-tool.sh -u admin -p 'YourNewStrongPassword123!'
    ```
 
-> 📸 **[SCREENSHOT PLACEHOLDER 2: Wazuh Installation Completion & Admin Credentials Output]**
-> *(Capture the terminal output showing `Installation finished` and the generated `admin` credentials.)*
+><img width="1425" height="1104" alt="image" src="https://github.com/user-attachments/assets/45959978-28ec-4916-9b92-2e0455f56989" />
+
+
+> <img width="1581" height="315" alt="image" src="https://github.com/user-attachments/assets/4b87e396-7ae3-4c28-bb85-4ee9be1186e1" />
+
 
 4. **Enable Wazuh services to start automatically on boot:**
    ```bash
@@ -69,8 +77,8 @@ All virtual machines run inside Oracle VirtualBox on an isolated Host-Only Netwo
 
 5. **Verify dashboard access:** Open a browser on Kali and navigate to `https://localhost` (or `https://192.168.56.101`), logging in with the `admin` account to confirm the Wazuh web interface loads cleanly.
 
-> 📸 **[SCREENSHOT PLACEHOLDER 3: Wazuh Web Dashboard Login & Overview]**
-> *(Capture the Wazuh Dashboard home screen after logging in as `admin`.)*
+> <img width="1705" height="730" alt="image" src="https://github.com/user-attachments/assets/1c2faf41-0b59-4123-a3f7-1fd3539800be" />
+
 
 ---
 
@@ -111,13 +119,15 @@ Because `Win-DC01` is isolated from the external internet, the Wazuh Windows Age
    NET START WazuhSvc
    ```
 
-> 📸 **[SCREENSHOT PLACEHOLDER 4: Offline MSI Transfer & `WazuhSvc` Service Start]**
-> *(Capture Kali's Python HTTP server log alongside `Win-DC01` PowerShell showing `NET START WazuhSvc` succeeding.)*
+> <img width="1585" height="334" alt="image" src="https://github.com/user-attachments/assets/a02f35c4-ea74-4630-868b-bcaa99c7be9e" />
+
+> <img width="1604" height="457" alt="image" src="https://github.com/user-attachments/assets/888f0e88-0b98-421c-93f0-099cc5775b31" />
+
 
 5. **Verify active connection:** Check the **Agents** tab in the Wazuh Dashboard (or run `sudo /var/ossec/bin/agent_control -l` on Kali) to confirm `Win-DC01` (`192.168.56.10`) reports as **Active**.
 
-> 📸 **[SCREENSHOT PLACEHOLDER 5: Wazuh Dashboard Showing `Win-DC01` Active]**
-> *(Capture the Wazuh Dashboard Agents panel showing `Win-DC01` (`192.168.56.10`) with status `active`.)*
+> <img width="1692" height="685" alt="image" src="https://github.com/user-attachments/assets/a5251ce7-0ba1-4dfd-b466-5e5bcf890f7e" />
+
 
 ---
 
