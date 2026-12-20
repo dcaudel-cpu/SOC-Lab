@@ -64,6 +64,11 @@ From the Guide 03 SCA baseline and Guide 04 password spray validation, enforcing
 
 ---
 
+<img width="1379" height="674" alt="image" src="https://github.com/user-attachments/assets/df4e8dee-4b7a-4b8d-b625-8e3476a58854" />
+
+<img width="1414" height="1028" alt="image" src="https://github.com/user-attachments/assets/cd011d7e-de89-407c-8d35-b169c82b5ea1" />
+
+
 ## 🛡️ Step 3: Restrict SMB Null Sessions & Enforce Network Hardening
 
 During Guide 04 Phase 1, `netexec` confirmed that while SMBv1 was disabled and SMB signing was enforced, **SMB null session authentication (`Null Auth:True`)** succeeded at the protocol level. Applying CIS network security controls blocks anonymous enumeration and hardens legacy authentication protocols.
