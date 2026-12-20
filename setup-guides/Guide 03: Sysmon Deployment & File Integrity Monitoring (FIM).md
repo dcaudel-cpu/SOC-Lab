@@ -90,17 +90,16 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
    New-Item -Path "C:\Users\Administrator\Desktop\fim-test.txt" -ItemType File -Value "Wazuh FIM Test"
    ```
 
-> <img width="1699" height="759" alt="image" src="https://github.com/user-attachments/assets/e7aa74b6-0e05-4dd0-9d71-2e5a03560b5d" />
-
+> <img width="1699" height="759" alt="image" src="https://github.com" />
 
 ---
 
 ## 📋 Step 3: Review Security Configuration Assessment (SCA) Baselines
 
 1. **Navigate to SCA in the Wazuh Dashboard:** Go to **Configuration Assessment** (or **Modules > Security Configuration Assessment**) and select the `Win-DC01` agent.
-2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**27% baseline score** — XX passed, XX failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
+2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**27% baseline score** — 109 passed, 289 failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
 
-<img width="1689" height="816" alt="image" src="https://github.com/user-attachments/assets/ddeedf40-9577-4843-bef7-51542797082d" />
+<img width="1689" height="816" alt="image" src="https://github.com" />
 
 ---
 
@@ -109,6 +108,7 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
 * **XML Validation Errors (`XMLERR: End of file and some elements were not closed`):** Never nest a new `<group>` block inside an existing `<group>` tag in `local_rules.xml`, and ensure `Rule 100100` remains defined above `100101`/`100102` so `<if_sid>100100</if_sid>` resolves cleanly. Always run `sudo /var/ossec/bin/wazuh-analysisd -t` before restarting `wazuh-manager`.
 * **PCRE2 Regex Escaping:** Escape literal backslashes in Windows paths (`\\`), but do not escape the end-of-line anchor (`\$` rather than `\$`), or child suppression rules will fail to match `.exe` processes.
 * **FIM Alerts Delayed:** Standard periodic `syscheck` scans run every 12 hours (`43200` seconds). Ensure `realtime="yes"` is explicitly set on directories where immediate alerting is required, and avoid creating duplicate `<syscheck>` blocks in `ossec.conf`.
+
 
 
 
