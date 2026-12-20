@@ -90,7 +90,8 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
    New-Item -Path "C:\Users\Administrator\Desktop\fim-test.txt" -ItemType File -Value "Wazuh FIM Test"
    ```
 
-> <img width="3403" height="826" alt="Real-Time FIM Rule 554 Alert Verification" src="https://github.com" />
+> <img width="1699" height="759" alt="image" src="https://github.com/user-attachments/assets/e7aa74b6-0e05-4dd0-9d71-2e5a03560b5d" />
+
 
 ---
 
