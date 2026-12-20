@@ -45,7 +45,8 @@ for p in $(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.local
 * Initial spray attempts with `netexec` and `hydra` (`smb://`) encountered timeouts/protocol errors due to **Windows Server 2025's** hardened SMBv3 + NTLMv2 enforcement.
 * Pivoted to `smbclient`, which natively negotiates SMBv3 + NTLMv2, executing 4 controlled login attempts (`NT_STATUS_LOGON_FAILURE`) without triggering the domain account lockout threshold.
 
-<img width="1605" height="562" alt="04 - Hydra PW Attempts" src="https://github.com/user-attachments/assets/e4a76cca-21f3-49d0-a69c-f7ed25124953" />
+<img width="1590" height="346" alt="image" src="https://github.com/user-attachments/assets/4defb453-6a8a-4a0f-92e0-4dca819f1298" />
+
 
 **Wazuh SIEM Detection Verified:**
 * **Wazuh Rule `60122` (Level 5):** *Logon Failure - Unknown user or bad password* (4 consecutive alerts logged, capturing Windows **Event ID 4625**, `Logon Type 3`, and attacker IP `192.168.56.101`).
