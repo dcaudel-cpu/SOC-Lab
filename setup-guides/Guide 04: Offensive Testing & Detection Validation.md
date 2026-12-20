@@ -28,7 +28,8 @@ netexec smb 192.168.56.10 -u '' -p '' --shares
   * **Share Enumeration Blocked (`STATUS_ACCESS_DENIED`):** Prevents unauthenticated users from listing domain shares (`SYSVOL`, `NETLOGON`).
 * **Security Observation (`Null Auth:True`):** SMB null session authentication succeeded (`[+] Company.local\:`) at the protocol level, generating an `ANONYMOUS LOGON` (`Logon Type 3`) network event.
 
-<img width="1563" height="1178" alt="image" src="https://github.com" />
+<img width="1563" height="1178" alt="Screenshot 2026-12-19 220656" src="https://github.com/user-attachments/assets/d717c311-037a-46ee-b6c1-902f0c3c2fa4" />
+
 
 ---
 
@@ -44,12 +45,13 @@ for p in \$(cat passwords.txt); do smbclient -L //192.168.56.10 -U "Company.loca
 * Initial spray attempts with `netexec` and `hydra` (`smb://`) encountered timeouts/protocol errors due to **Windows Server 2025's** hardened SMBv3 + NTLMv2 enforcement.
 * Pivoted to `smbclient`, which natively negotiates SMBv3 + NTLMv2, executing 4 controlled login attempts (`NT_STATUS_LOGON_FAILURE`) without triggering the domain account lockout threshold.
 
-<img width="1590" height="346" alt="image" src="https://github.com" />
+<img width="1590" height="346" alt="Screenshot 2026-12-19 220847" src="https://github.com/user-attachments/assets/7186f703-90ec-4296-a8be-8db392a27478" />
 
 **Wazuh SIEM Detection Verified:**
 * **Wazuh Rule `60122` (Level 5):** *Logon Failure - Unknown user or bad password* (4 consecutive alerts logged, capturing Windows **Event ID 4625**, `Logon Type 3`, and attacker IP `192.168.56.101`).
 
-<img width="1699" height="728" alt="image" src="https://github.com" />
+<img width="1699" height="728" alt="Screenshot 2026-12-19 221015" src="https://github.com/user-attachments/assets/06b836fc-b366-46b5-9edc-0559ca2f369e" />
+
 
 ---
 
@@ -81,7 +83,7 @@ reg add "HKCU\Software\Microsoft\Windows\CurrentVersion\Run" /v "UpdaterService"
 * **Encoded PowerShell & Registry Persistence:** Executed Base64-encoded `whoami` (`Sysmon Event ID 1`) and verified `HKCU\...\Run` modification telemetry before restoring all modified files and registry keys during post-test cleanup.
 * **Tuning Observation:** Identified `Rule 61640` (*Sysmon - Suspicious Process - explorer.exe*, Level 12) firing on benign Explorer activity—flagged as a candidate for allowlist tuning.
 
-<img width="3397" height="1156" alt="image" src="https://github.com" />
+<img width="3397" height="1156" alt="Screenshot 2026-12-19 222451" src="https://github.com/user-attachments/assets/2d5f760f-3aab-4ac5-a99a-d4c6e3c573ef" />
 
 ---
 
