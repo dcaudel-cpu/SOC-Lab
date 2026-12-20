@@ -53,8 +53,8 @@ Because `Win-DC01` resides on an isolated VirtualBox Host-Only network (`192.168
 1. **Pull the staged files from Kali (`192.168.56.101`) and install Sysmon:** Open **PowerShell as Administrator** on `Win-DC01` and run:
    ```powershell
    New-Item -ItemType Directory -Path "C:\SysmonSetup" -Force
-   Invoke-WebRequest -Uri "http://192.168.56" -OutFile "C:\SysmonSetup\Sysmon64.exe"
-   Invoke-WebRequest -Uri "http://192.168.56" -OutFile "C:\SysmonSetup\sysmonconfig.xml"
+   Invoke-WebRequest -Uri "http://192.168.56.101" -OutFile "C:\SysmonSetup\Sysmon64.exe"
+   Invoke-WebRequest -Uri "http://192.168.56.101" -OutFile "C:\SysmonSetup\sysmonconfig.xml"
 
    cd C:\SysmonSetup
    .\Sysmon64.exe -accepteula -i sysmonconfig.xml
@@ -66,8 +66,8 @@ Because `Win-DC01` resides on an isolated VirtualBox Host-Only network (`192.168
    ```
    *(Note: Use `Get-Service Sysmon` if you installed the 32-bit `Sysmon.exe` binary.)*
 
-> 📸 **[SCREENSHOT PLACEHOLDER 2: Sysmon Installation & Running Service Verification on `Win-DC01`]**
-> *(Capture PowerShell output confirming `Sysmon64 installed`, `SysmonDrv installed`, and `Get-Service Sysmon64` status as `Running`.)*
+> <img width="1494" height="816" alt="image" src="https://github.com/user-attachments/assets/9f465f48-4f95-495f-bb26-d1a036e40174" />
+
 
 ---
 
