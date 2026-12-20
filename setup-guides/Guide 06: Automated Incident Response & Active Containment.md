@@ -1,21 +1,26 @@
 # Guide 06: Automated Threat Containment with Wazuh Active Response
 
-## Overview
-In this phase of the homelab, we transition from passive detection to **automated incident response (SOAR-style containment)**. Using **Wazuh Active Response**, the Wazuh Manager automatically detects SMB brute-force attempts targeting the Windows Domain Controller (`Win-DC01`) and instructs the Windows agent to dynamically block the attacker's IP address via Windows Defender Firewall (`netsh.exe`).
-
-### Lab Architecture & Targets
-* **Wazuh Manager & Attacker Host:** Kali Linux
-* **Target Endpoint:** `Win-DC01` (`DC-COMPANY`, `192.168.56.10`)
-* **Trigger Rules:**
-  * `60122` — Windows Logon Failure (`Event ID 4625` — Unknown user or bad password)
-  * `60204` — Multiple Windows Logon Failures (Brute-force threshold)
-* **Containment Action:** Windows Defender Firewall IP Block (`netsh.exe`) with a `300`-second (5-minute) timeout
+**Date:** December 20, 2026  
+**SIEM Manager & Attacker Host:** Kali Linux (`192.168.56.101`)  
+**Target Domain Controller:** `Win-DC01` / `DC-COMPANY` (`Company.local` – `192.168.56.10`)  
+**Trigger Rules:** `Rule 60122` (Windows Logon Failure – Event ID 4625) & `Rule 60204` (Multiple Logon Failures)
 
 ---
 
-## Phase 1: Configure Wazuh Active Response on the Manager
+## 🎯 Objective
 
-1. Open `/var/ossec/etc/ossec.conf` on the Wazuh Manager (Kali Linux) and verify that the `netsh` command is defined under the `<command>` section:
+Transition from passive detection to **automated incident response (SOAR-style containment)** using **Wazuh Active Response**. When the Wazuh Manager detects SMB brute-force attempts targeting `Win-DC01`, it automatically instructs the Windows agent to dynamically block the attacker's IP address (`192.168.56.101`) via Windows Defender Firewall (`netsh.exe`) for 300 seconds.
+
+---
+
+## 🛠️ Phase 1: Configure Wazuh Active Response on the Manager
+
+1. **Open `/var/ossec/etc/ossec.conf` on the Wazuh Manager (`kali`):**
+   ```bash
+   sudo nano /var/ossec/etc/ossec.conf
+   ```
+
+2. **Verify the `netsh` command is defined inside `<ossec_config>`:**
    ```xml
    <command>
      <name>netsh</name>
@@ -23,9 +28,9 @@ In this phase of the homelab, we transition from passive detection to **automate
      <timeout_allowed>yes</timeout_allowed>
    </command>
    ```
-   > **Note:** Linux environments typically use `firewall-drop` (`iptables`/`nftables`), which is incompatible with Windows endpoints. Because `<location>local</location>` executes the response directly on the targeted agent (`Win-DC01`), `netsh` must be used instead.
+   > **Note:** Linux endpoints use `firewall-drop` (`iptables`/`nftables`), which is incompatible with Windows. Because `<location>local</location>` executes the response directly on `Win-DC01`, `netsh` must be used instead.
 
-2. Add the `<active-response>` block inside `<ossec_config>` to trigger on rules `60122` and `60204`:
+3. **Add the `<active-response>` block inside `<ossec_config>` to trigger on rules `60122` and `60204`:**
    ```xml
    <active-response>
      <disabled>no</disabled>
@@ -36,7 +41,7 @@ In this phase of the homelab, we transition from passive detection to **automate
    </active-response>
    ```
 
-3. Validate the configuration syntax and restart the Wazuh Manager:
+4. **Validate XML syntax and restart `wazuh-manager`:**
    ```bash
    sudo /var/ossec/bin/wazuh-analysisd -t
    sudo systemctl restart wazuh-manager
@@ -44,75 +49,73 @@ In this phase of the homelab, we transition from passive detection to **automate
 
 ---
 
-## Phase 2: Simulate an SMB Brute-Force Attack
+## 🔐 Phase 2: Simulate an SMB Brute-Force Attack
 
-1. From Kali Linux, launch an SMB authentication attack against `Win-DC01` using `netexec`.
-   > **Operational Safety Tip:** When testing against a Domain Controller hardened with CIS Benchmarks, avoid targeting `-u Administrator` directly, as Windows' local Account Lockout Policy will lock the built-in Administrator account independently of the firewall block. Use a non-existent or dedicated test user (`-u fakeuser`) to safely trigger `Event ID 4625` (`Rule 60122`).
+1. **Launch a controlled SMB authentication attack from Kali Linux (`192.168.56.101`) against `Win-DC01` (`192.168.56.10`):**
+   > **Operational Safety Tip (Post-Guide 05 CIS Hardening):** Because Guide 05 enforced a 5-attempt Account Lockout Policy (including `Allow Administrator account lockout: Enabled`), test against a non-existent user (`-u fakeuser`) rather than `-u Administrator` so you trigger `Event ID 4625` (`Rule 60122`) without locking out your domain admin session.
 
    ```bash
-   netexec smb 192.168.56.10 -u fakeuser -p 'WrongPassword123!'
+   netexec smb 192.168.56.10 -u fakeuser -p /usr/share/wordlists/fasttrack.txt --continue-on-success
    ```
 
-2. **Observe Automated Containment:**
-   `netexec` initially resolves the SMB banner for `DC-COMPANY`, then immediately stalls with connection timeouts (`The NETBIOS connection with the remote host timed out`) as Windows Defender Firewall drops all subsequent packets from Kali's IP.
+2. **Observe Automated Firewall Containment:**
+   `netexec` initially resolves the SMB banner for `DC-COMPANY`, then immediately stalls with connection timeouts (`Connection Error: The NETBIOS connection with the remote host timed out`) as Windows Defender Firewall drops all subsequent packets from `192.168.56.101`.
 
-   <img width="1657" height="900" alt="06-01-netexec-smb-bruteforce-blocked png" src="https://github.com/user-attachments/assets/f41f491b-0b5a-48dd-a871-c2bd4a789bdc" />
-
+<img width="1657" height="900" alt="06-01-netexec-smb-bruteforce-blocked png" src="https://github.com/user-attachments/assets/f41f491b-0b5a-48dd-a871-c2bd4a789bdc" />
 
 ---
 
-## Phase 3: Verify Detection & Firewall Containment
+## 🔍 Phase 3: Verify Detection & Firewall Containment
 
 1. **Inspect Logon Failure Alerts in Wazuh:**
-   Navigate to **Explore > Threat Hunting** in the Wazuh Dashboard and filter for `rule.id:(60122 OR 60204)`. Because blocking the Wazuh Manager's IP temporarily pauses agent log shipping on port `1514`, buffered Windows `Event ID 4625` alerts flush into the dashboard once communication resumes.
+   * Navigate to **Explore > Threat Hunting** in the Wazuh Dashboard and filter for `rule.id:(60122 OR 60204)`.
+   * Because blocking the Wazuh Manager's IP (`192.168.56.101`) temporarily pauses agent log shipping on port `1514`, buffered Windows `Event ID 4625` alerts flush into the dashboard once the 300-second block expires or is cleared.
 
-   ![Wazuh Logon Failure Alerts](../Images/06-02-wazuh-logon-failure-alerts.png)
+   <!-- SCREENSHOT 1: Wazuh Threat Hunting filtered by rule.id:(60122 OR 60204) showing Event ID 4625 alerts -->
 
-2. **Verify Windows Defender Firewall Block on `Win-DC01`:**
-   Open PowerShell as Administrator on `Win-DC01` and confirm Wazuh dynamically created Inbound and Outbound block rules:
+2. **Verify Dynamic Windows Defender Firewall Rules on `Win-DC01`:**
+   * Open **PowerShell as Administrator** on `Win-DC01` and confirm Wazuh created dynamic Inbound and Outbound block rules for `192.168.56.101`:
    ```powershell
    Get-NetFirewallRule -DisplayName "*WAZUH*" | Select-Object DisplayName, Enabled, Action, Direction
    ```
 
-   ![Win-DC01 Wazuh Firewall Block](../Images/06-03-win-dc01-wazuh-firewall-block.png)
+   <!-- SCREENSHOT 2: PowerShell output showing WAZUH ACTIVE RESPONSE Inbound/Outbound Block rules -->
 
-3. **Verify Local Active Response Execution Logs:**
-   Inspect `active-responses.log` on `Win-DC01` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
+3. **Verify Local Active Response Execution Logs on `Win-DC01`:**
+   * Inspect `active-responses.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
    ```powershell
-   Select-String -Path "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Pattern "netsh.exe" | Select-Object -Last 6 | ForEach-Object { \$_.Line -replace '\{.*\}', '' }
+   Select-String -Path "C:\Program Files (x86)\ossec-agent\active-response\active-responses.log" -Pattern "netsh.exe" | Select-Object -Last 6 | ForEach-Object { $_.Line -replace '\{.*\}', '' }
    ```
 
-   ![Win-DC01 Active Response Log](../Images/06-04-win-dc01-active-response-log.png)
+   <!-- SCREENSHOT 3: PowerShell output of active-responses.log showing netsh.exe add/delete entries -->
 
 ---
 
-## Phase 4: Verification of Cleanup & Restored Connectivity
+## 🧹 Phase 4: Verify Cleanup & Restored Connectivity
 
-1. **Firewall Rule Cleanup:**
-   After the 300-second `<timeout>` window elapses (or following manual cleanup when multi-threaded probes generate simultaneous duplicate rules), verify that no active `WAZUH` block rules remain on `Win-DC01`:
+1. **Confirm or Clear Remaining Firewall Block Rules on `Win-DC01`:**
+   * After the 300-second `<timeout>` window elapses (or immediately if cleaning up multi-threaded duplicate block rules), verify that no active `WAZUH` block rules remain:
    ```powershell
-   Remove-NetFirewallRule -DisplayName "*WAZUH*"
+   Remove-NetFirewallRule -DisplayName "*WAZUH*" -ErrorAction SilentlyContinue
    Get-NetFirewallRule -DisplayName "*WAZUH*"
    ```
 
-2. **Verify Restored Network Connectivity from Kali:**
-   Confirm ICMP/network connectivity between Kali and `Win-DC01` returns to normal:
+2. **Verify Restored Network Connectivity from Kali Linux:**
    ```bash
    ping -c 2 192.168.56.10
    ```
 
-   ![Kali Ping Restored](../Images/06-05-kali-ping-restored.png)
+   <!-- SCREENSHOT 4: Kali terminal showing successful ping replies from 192.168.56.10 -->
 
 3. **Confirm Active Response Audit Events in Wazuh Dashboard:**
-   In **Explore > Threat Hunting**, filter by `rule.groups:"active_response"` to verify the full detection-to-containment audit trail in the SIEM.
+   * In **Explore > Threat Hunting**, filter by `rule.groups:"active_response"` to verify the full detection-to-containment audit trail in the SIEM.
 
-   ![Wazuh Dashboard Active Response](../Images/06-06-wazuh-dashboard-active-response.png)
+   <!-- SCREENSHOT 5: Wazuh Threat Hunting filtered by rule.groups:"active_response" -->
 
 ---
 
-## Key Takeaways & Engineering Lessons
-* **OS-Specific Active Response Binaries:** Always match the Active Response `<command>` to the target endpoint OS (`netsh` or `win_route-null` for Windows vs. `firewall-drop` for Linux).
-* **Manager/Attacker Co-Location Impact:** Hosting the Wazuh Manager on the same Kali VM used for attack simulations causes the Windows agent to temporarily buffer telemetry while the Manager's IP is blocked at the firewall. In production, the SIEM Manager IP should always be explicitly whitelisted under `<global><white_list>`.
-* **Defense-in-Depth Interaction:** Windows CIS Account Lockout policies and Wazuh Active Response operate independently—combining host-level account hardening with automated network containment stops both credential guessing and follow-on lateral movement.
+## 📝 Key Lessons Learned
 
-
+1. **OS-Specific Active Response Binaries:** Always match the Active Response `<command>` to the target endpoint OS (`netsh` or `win_route-null` for Windows vs. `firewall-drop` for Linux).
+2. **Manager/Attacker Co-Location Impact:** Hosting the Wazuh Manager on the same Kali VM (`192.168.56.101`) used for attack simulations causes the Windows agent to temporarily buffer telemetry while the Manager's IP is blocked at the firewall. In production, the SIEM Manager IP must always be whitelisted under `<global><white_list>`.
+3. **Layered Defense-in-Depth:** Combining CIS Account Lockout policies (Guide 05) with automated Wazuh Active Response containment (Guide 06) stops both credential guessing at the host level and follow-on network exploitation at the firewall.
