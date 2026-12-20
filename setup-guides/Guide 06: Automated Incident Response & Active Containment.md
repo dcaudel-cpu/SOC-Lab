@@ -55,7 +55,7 @@ Transition from passive detection to **automated incident response (SOAR-style c
    > **Operational Safety Tip (Post-Guide 05 CIS Hardening):** Because Guide 05 enforced a 5-attempt Account Lockout Policy (including `Allow Administrator account lockout: Enabled`), test against a non-existent user (`-u fakeuser`) rather than `-u Administrator` so you trigger `Event ID 4625` (`Rule 60122`) without locking out your domain admin session.
 
    ```bash
-   netexec smb 192.168.56.10 -u fakeuser -p /usr/share/wordlists/fasttrack.txt --continue-on-success
+   netexec smb 192.168.56.10 -u btech -p /usr/share/wordlists/fasttrack.txt --continue-on-success
    ```
 
 2. **Observe Automated Firewall Containment:**
