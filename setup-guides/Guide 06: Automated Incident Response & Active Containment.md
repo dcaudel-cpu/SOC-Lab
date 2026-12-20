@@ -58,10 +58,11 @@ Transition from passive detection to **automated incident response (SOAR-style c
    netexec smb 192.168.56.10 -u btech -p /usr/share/wordlists/fasttrack.txt --continue-on-success
    ```
 
+
 2. **Observe Automated Firewall Containment:**
    `netexec` initially resolves the SMB banner for `DC-COMPANY`, then immediately stalls with connection timeouts (`Connection Error: The NETBIOS connection with the remote host timed out`) as Windows Defender Firewall drops all subsequent packets from `192.168.56.101`.
 
-   <!-- SCREENSHOT 1: Kali terminal showing netexec SMB brute-force blocked with NETBIOS connection timeouts -->
+<img width="1229" height="686" alt="image" src="https://github.com/user-attachments/assets/fb49e957-e8b4-45b4-ab6a-d145c5d17c29" />
 
 ---
 
@@ -71,7 +72,9 @@ Transition from passive detection to **automated incident response (SOAR-style c
    * Navigate to **Explore > Threat Hunting** in the Wazuh Dashboard and filter for `rule.id:(60122 OR 60204)`.
    * Because blocking the Wazuh Manager's IP (`192.168.56.101`) temporarily pauses agent log shipping on port `1514`, buffered Windows `Event ID 4625` alerts flush into the dashboard once the 300-second block expires or is cleared.
 
-   <!-- SCREENSHOT 2: Wazuh Threat Hunting filtered by rule.id:(60122 OR 60204) showing Event ID 4625 alerts -->
+
+<img width="1913" height="601" alt="Screenshot 2026-12-20 170852" src="https://github.com/user-attachments/assets/5cdb2238-acc3-4b9a-bb90-7a2808ab3599" />
+   
 
 2. **Verify Dynamic Windows Defender Firewall Rules on `Win-DC01`:**
    * Open **PowerShell as Administrator** on `Win-DC01` and confirm Wazuh created dynamic Inbound and Outbound block rules for `192.168.56.101`:
