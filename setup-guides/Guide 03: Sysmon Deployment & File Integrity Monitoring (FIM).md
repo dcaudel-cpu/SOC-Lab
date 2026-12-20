@@ -18,8 +18,16 @@ Once Sysmon Event ID 1 (Process Creation) is routed into Wazuh, routine Windows 
    sudo nano /var/ossec/etc/rules/local_rules.xml
    ```
 
-2. **Add child suppression rules referencing `100100`:**
+2. **Add the child suppression rules (`100101` and `100102`) in their own `<group>` block**—after the closing `</group>` tag of `Rule 100100`:
    ```xml
+   <group name="local,syslog,sshd,">
+     <rule id="100100" level="5">
+       <if_group>sysmon_event1</if_group>
+       <description>Sysmon - Process Creation: $(win.eventdata.image)</description>
+       <group>sysmon,sysmon_process_creation,</group>
+     </rule>
+   </group>
+
    <group name="sysmon,tuning,">
      <!-- Suppress routine Windows background executables -->
      <rule id="100101" level="0">
@@ -54,7 +62,7 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
    notepad "C:\Program Files (x86)\ossec-agent\ossec.conf"
    ```
 
-2. **Locate the existing `<syscheck>` block** and add real-time directory and startup registry monitoring:
+2. **Locate the existing `<syscheck>` block** and configure real-time directory and startup registry monitoring:
    ```xml
    <syscheck>
      <disabled>no</disabled>
@@ -82,7 +90,7 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
    New-Item -Path "C:\Users\Administrator\Desktop\fim-test.txt" -ItemType File -Value "Wazuh FIM Test"
    ```
 
-> <img width="3403" height="826" alt="Real-Time FIM Rule 554 Alert Verification" src="https://github.com/user-attachments/assets/64b81458-435b-404e-96d7-c4a8ef552c77" />
+> <img width="3403" height="826" alt="Real-Time FIM Rule 554 Alert Verification" src="https://github.com" />
 
 ---
 
@@ -91,14 +99,16 @@ Wazuh's `syscheck` module detects unauthorized file drops, `hosts` file tamperin
 1. **Navigate to SCA in the Wazuh Dashboard:** Go to **Configuration Assessment** (or **Modules > Security Configuration Assessment**) and select the `Win-DC01` agent.
 2. **Inspect the CIS Benchmark policy:** Review failed checks under the **CIS Microsoft Windows Server 2025 Benchmark** (**25% baseline score** — 103 passed, 295 failed) to identify high-priority identity and network misconfigurations (such as password history, minimum password length, SMBv1 status, and account lockout thresholds) for remediation in Guide 05.
 
-> <img width="1707" height="1153" alt="CIS Microsoft Windows Server 2025 Baseline Score (25%)" src="https://github.com/user-attachments/assets/c88eb4a7-a8a8-4fef-a6db-4f82ff3e00f7" />
+> <img width="1707" height="1153" alt="CIS Microsoft Windows Server 2025 Baseline Score (25%)" src="https://github.com" />
 
 ---
 
 ## 🔧 Troubleshooting & Lessons Learned
 
-* **Manager Fails to Restart After Rule Edits:** Always run `sudo /var/ossec/bin/wazuh-analysisd -t` before restarting `wazuh-manager`. Unescaped backslashes (`\` instead of `\\`) or accidentally escaped end-of-line anchors (`\$` instead of `\$`) in PCRE2 regex patterns will prevent rules from validating or matching properly.
+* **XML Validation Errors (`XMLERR: End of file and some elements were not closed`):** Never nest a new `<group>` block inside an existing `<group>` tag in `local_rules.xml`, and ensure `Rule 100100` remains defined above `100101`/`100102` so `<if_sid>100100</if_sid>` resolves cleanly. Always run `sudo /var/ossec/bin/wazuh-analysisd -t` before restarting `wazuh-manager`.
+* **PCRE2 Regex Escaping:** Escape literal backslashes in Windows paths (`\\`), but do not escape the end-of-line anchor (`\$` rather than `\$`), or child suppression rules will fail to match `.exe` processes.
 * **FIM Alerts Delayed:** Standard periodic `syscheck` scans run every 12 hours (`43200` seconds). Ensure `realtime="yes"` is explicitly set on directories where immediate alerting is required, and avoid creating duplicate `<syscheck>` blocks in `ossec.conf`.
+
 
 
 
