@@ -28,7 +28,8 @@ netexec smb 192.168.56.10 -u '' -p '' --shares
   * **Share Enumeration Blocked (`STATUS_ACCESS_DENIED`):** Prevents unauthenticated users from listing domain shares (`SYSVOL`, `NETLOGON`).
 * **Security Observation (`Null Auth:True`):** SMB null session authentication succeeded (`[+] Company.local\:`) at the protocol level, generating an `ANONYMOUS LOGON` (`Logon Type 3`) network event.
 
-<img width="1564" height="856" alt="04 - Recon Findings" src="https://github.com/user-attachments/assets/fd7397a2-1a93-4104-a227-80887c6274cc" />
+<img width="1563" height="1178" alt="image" src="https://github.com/user-attachments/assets/89331b13-6220-474b-a9ad-55d7a37feb90" />
+
 
 ---
 
