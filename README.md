@@ -20,7 +20,7 @@ All systems operate inside an isolated Oracle VirtualBox Host-Only subnet (`192.
 |  |                             |   |                           |  |
 |  | • Wazuh Manager, Indexer &  |   | • Windows Server 2025     |  |
 |  |   Dashboard (SIEM/XDR)      |<=>| • Active Directory        |  |
-|  | • Red Team Tooling (Nmap,   |   |   (Company.local)          |  |
+|  | • Red Team Tooling (Nmap,   |   |   (Company.local)         |  |
 |  |   NetExec, Impacket,        |   | • Sysmon + Wazuh Agent    |  |
 |  |   Msfvenom, Hashcat)        |   | • Real-Time FIM (syscheck)|  |
 |  +-----------------------------+   +---------------------------+  |
