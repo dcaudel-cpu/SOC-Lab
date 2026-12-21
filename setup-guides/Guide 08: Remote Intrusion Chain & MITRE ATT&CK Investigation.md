@@ -92,7 +92,8 @@ Using compromised Domain Administrator credentials, simulate an adversary moving
    exit
    ```
 
-   <!-- SCREENSHOT 1: Kali terminal showing impacket-psexec SYSTEM shell running whoami, Domain Admins enum, and wevtutil cl Application -->
+<img width="1370" height="785" alt="image" src="https://github.com/user-attachments/assets/abef2304-2b9f-4427-b305-8f226c803ef9" />
+
 
 ---
 
@@ -110,13 +111,15 @@ Now pivot to the Wazuh Dashboard to reconstruct the entire attack chain from sta
      2. **`Rule 100205` (`T1087.002` / `T1069.002`):** Burst execution of `whoami.exe`, `net.exe`, and `nltest.exe`.
      3. **Log Tampering (`T1070.001`):** `wevtutil.exe cl Application` captured in Sysmon Event ID 1.
 
-   <!-- SCREENSHOT 2: Wazuh Threat Hunting timeline showing Rules 100204, 100205, and wevtutil log clearing in sequence -->
+   <img width="1896" height="598" alt="image" src="https://github.com/user-attachments/assets/676654e8-753a-4f33-8803-cbd0e4f7e4bb" />
+
 
 2. **Verify Mapping in the Wazuh MITRE ATT&CK Dashboard:**
    * Navigate to **Threat Intelligence > MITRE ATT&CK** (or **Modules > MITRE ATT&CK**), select **`Win-DC01`**, and inspect the **Events** tab.
    * Confirm that your custom detections populate across **Lateral Movement (`T1021.002`)**, **Execution (`T1569.002`)**, **Discovery (`T1087.002` / `T1069.002`)**, and **Defense Evasion (`T1070.001`)**—without the noisy `Rule 61618` (`svchost.exe`) false positives.
 
-   <!-- SCREENSHOT 3: Wazuh MITRE ATT&CK dashboard showing the multi-tactic intrusion chain on Win-DC01 -->
+  <img width="1908" height="823" alt="image" src="https://github.com/user-attachments/assets/773e4490-6999-4e29-bd29-ea42b9995c68" />
+ 
 
 ---
 
