@@ -61,10 +61,12 @@ Transition from passive detection to **automated incident response (SOAR-style c
 
 2. **Observe Automated Firewall Containment:**
    `netexec` initially resolves the SMB banner for `DC-COMPANY`, then immediately stalls with connection timeouts (`Connection Error: The NETBIOS connection with the remote host timed out`) as Windows Defender Firewall drops all subsequent packets from `192.168.56.101`.
+---
+
 
 <img width="1229" height="686" alt="image" src="https://github.com/user-attachments/assets/fb49e957-e8b4-45b4-ab6a-d145c5d17c29" />
 
----
+
 
 ## 🔍 Phase 3: Verify Detection & Firewall Containment
 
@@ -86,7 +88,9 @@ Transition from passive detection to **automated incident response (SOAR-style c
 
 3. **Verify Local Active Response Execution Logs on `Win-DC01`:**
    * Inspect `active-responses.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
-   ```powershell
+     
+   ```
+   powershell
   Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "active-response|netsh" | Select-Object -Last 10
   
    ```
