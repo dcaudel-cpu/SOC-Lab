@@ -87,15 +87,25 @@ Transition from passive detection to **automated incident response (SOAR-style c
    <!-- SCREENSHOT 3: PowerShell output showing WAZUH ACTIVE RESPONSE Inbound/Outbound Block rules -->
 
 3. **Verify Local Active Response Execution Logs on `Win-DC01`:**
-   * Inspect `active-responses.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
-     
-   ```
-   powershell
-  Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "active-response|netsh" | Select-Object -Last 10
-  
-   ```
+   * Inspect `ossec.log` to confirm `netsh.exe` executed upon receiving the Manager's trigger:
 
-<img width="1661" height="632" alt="Screenshot 2026-12-20 173702" src="https://github.com/user-attachments/assets/d213758f-84a4-4cba-9656-12639eb2e72e" />
+```powershell
+Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "active-response|netsh" | Select-Object -Last 10
+```
+
+<img width="1609" height="453" alt="image" src="https://github.com/user-attachments/assets/f1f62788-aecb-4fee-bfe9-29377f735d19" />
+
+---
+
+## 🧹 Phase 4: Verify Cleanup & Restored Connectivity
+
+1. **Confirm or Clear Remaining Firewall Block Rules on `Win-DC01`:**
+   * After the 300-second `<timeout>` window elapses (or immediately if cleaning up multi-threaded duplicate block rules), verify that no active `WAZUH` block rules remain:
+
+```powershell
+Remove-NetFirewallRule -DisplayName "*WAZUH*" -ErrorAction SilentlyContinue
+Get-NetFirewallRule -DisplayName "*WAZUH*"
+```
 
 
 ---
