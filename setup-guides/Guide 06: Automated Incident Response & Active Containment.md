@@ -113,12 +113,14 @@ Select-String -Path "C:\Program Files (x86)\ossec-agent\ossec.log" -Pattern "act
    ping -c 2 192.168.56.10
    ```
 
-   <!-- SCREENSHOT 5: Kali terminal showing successful ping replies from 192.168.56.10 -->
+   <img width="715" height="235" alt="image" src="https://github.com/user-attachments/assets/c8d31e13-05e1-4fcb-b6eb-7f395897ca4b" />
+
 
 3. **Confirm Active Response Audit Events in Wazuh Dashboard:**
    * In **Explore > Threat Hunting**, filter by `rule.groups:"active_response"` to verify the full detection-to-containment audit trail in the SIEM.
 
-   <!-- SCREENSHOT 6: Wazuh Threat Hunting filtered by rule.groups:"active_response" -->
+  <img width="1900" height="719" alt="image" src="https://github.com/user-attachments/assets/742a8cda-6da4-4737-8eb4-7a1ce43fc6e2" />
+
 
 ---
 
