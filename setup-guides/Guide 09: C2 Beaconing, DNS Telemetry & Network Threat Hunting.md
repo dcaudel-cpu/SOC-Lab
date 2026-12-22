@@ -92,7 +92,8 @@ By default, Sysmon logs network connections (`sysmon_event3`) and DNS queries (`
    }
    ```
 
-   <img width="1499" height="444" alt="image" src="https://github.com" />
+ <img width="1499" height="444" alt="image" src="https://github.com/user-attachments/assets/a1752926-c2ff-4e2d-8636-5fce3da9815c" />
+ 
 
 ---
 
@@ -107,7 +108,7 @@ By default, Sysmon logs network connections (`sysmon_event3`) and DNS queries (`
      * **`Rule 100206` (`Sysmon Event ID 3`):** Shows `win.eventdata.image` (`powershell.exe` / `powershell_ise.exe`), `win.eventdata.destinationIp` (`192.168.56.101`), and `win.eventdata.destinationPort` (`8443`).
      * **`Rule 100207` (`Sysmon Event ID 22`):** Shows the full hex-encoded `win.eventdata.queryName` subdomain string and initiating process.
 
-   <img width="1704" height="1108" alt="Screenshot 2026-12-21 204653" src="https://github.com" />
+   
 
 2. **Clean Up Lab Artifacts:**
    * Press **`Ctrl + C`** in the Kali terminal running `python3 -m http.server 8443`.
@@ -115,6 +116,7 @@ By default, Sysmon logs network connections (`sysmon_event3`) and DNS queries (`
      ```powershell
      Remove-DnsServerResourceRecord -ZoneName "Company.local" -Name "*.exfil" -RRType A -Force
      ```
+<img width="1704" height="1108" alt="Screenshot 2026-12-21 204653" src="https://github.com/user-attachments/assets/f37eae6a-af75-43f4-ad83-fc1dba6df7b7" />
 
 ---
 
