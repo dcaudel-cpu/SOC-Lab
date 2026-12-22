@@ -85,7 +85,8 @@ Extend detection engineering to **post-exploitation credential harvesting and la
    ```
    *(If `impacket-smbexec` is prompted for a password, enter your lab `Administrator` password; alternatively, `impacket-psexec 'Company.local/Administrator@192.168.56.10' cmd.exe /c whoami` triggers the same `services.exe` execution chain.)*
 
-   <!-- SCREENSHOT 1: Kali terminal showing impacket-smbexec remote command execution on Win-DC01 -->
+ <img width="1711" height="429" alt="image" src="https://github.com/user-attachments/assets/319d3530-3ca6-4572-bb46-ffef56155aa0" />
+
 
 ---
 
@@ -100,7 +101,8 @@ Extend detection engineering to **post-exploitation credential harvesting and la
      * **`Rule 100208` (`Sysmon Event ID 10`):** Shows `win.eventdata.sourceImage` (`rundll32.exe`), `win.eventdata.targetImage` (`lsass.exe`), and the hex `win.eventdata.grantedAccess` bitmask (`0x1fffff` or `0x1010`).
      * **`Rule 100209` (`Sysmon Event ID 1`):** Shows `win.eventdata.parentImage` (`services.exe`) spawning `cmd.exe /Q /c ...` (`Impacket` signature) under `NT AUTHORITY\SYSTEM`.
 
-   <!-- SCREENSHOT 2: Wazuh Threat Hunting showing Rules 100208 (LSASS Memory Access) and 100209 (Remote Service Lateral Movement) -->
+   <img width="1702" height="936" alt="image" src="https://github.com/user-attachments/assets/d3b67967-8219-4ec6-8d7b-42ec841163d0" />
+
 
 2. **Clean Up Lab Artifacts:**
    * Confirm `C:\Windows\Temp\lsass_test.dmp` was removed on `Win-DC01`:
