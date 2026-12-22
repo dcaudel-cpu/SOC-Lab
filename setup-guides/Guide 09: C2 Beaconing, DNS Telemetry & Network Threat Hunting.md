@@ -83,7 +83,8 @@ By default, Sysmon logs network connections (`sysmon_event3`) and DNS queries (`
    }
    ```
 
-   <!-- SCREENSHOT 1: Kali HTTP listener showing incoming /checkin?host=DC-COMPANY beacons alongside Win-DC01 PowerShell execution -->
+   <img width="1499" height="444" alt="image" src="https://github.com/user-attachments/assets/f81d06da-ca0b-430c-9a0d-530ca0dd8fd7" />
+
 
 ---
 
@@ -98,7 +99,8 @@ By default, Sysmon logs network connections (`sysmon_event3`) and DNS queries (`
      * **`Rule 100206` (`Sysmon Event ID 3`):** Shows `win.eventdata.image` (`powershell.exe`), `win.eventdata.destinationIp` (`192.168.56.101`), and `win.eventdata.destinationPort` (`8443`).
      * **`Rule 100207` (`Sysmon Event ID 22`):** Shows the full hex-encoded `win.eventdata.queryName` subdomain string and initiating process.
 
-   <!-- SCREENSHOT 2: Wazuh Threat Hunting showing Rules 100206 (C2 Beaconing) and 100207 (DNS Exfiltration) -->
+<img width="1704" height="1108" alt="Screenshot 2026-12-21 204653" src="https://github.com/user-attachments/assets/7a4df093-fff4-4442-aefb-b2c55de3ea99" />
+
 
 2. **Stop the Python HTTP Listener on Kali:**
    * Press **`Ctrl + C`** in the Kali terminal running `python3 -m http.server 8443`.
