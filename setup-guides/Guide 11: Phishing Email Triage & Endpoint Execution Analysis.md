@@ -34,10 +34,12 @@ nohup mailpit --smtp 192.168.56.101:1025 --listen 192.168.56.101:8025 > ~/mailpi
 
 Build the Simulated Payload & .eml File
 
-Create an isolated working directory (~/phishing-lab) and generate a benign simulated invoice script (Invoice_Q4_2026.bat) that triggers realistic endpoint telemetry when opened:
-bash
+# Create an isolated working directory (~/phishing-lab) and generate a benign simulated invoice script (Invoice_Q4_2026.bat) that triggers realistic endpoint telemetry when opened:
+
+```bash
 mkdir -p ~/phishing-lab && cd ~/phishing-lab
 
+```
 cat << 'EOF' > Invoice_Q4_2026.bat
 @echo off
 powershell.exe -NoProfile -WindowStyle Hidden -Command "whoami; hostname; Resolve-DnsName c2-update-check.company.local -ErrorAction SilentlyContinue"
@@ -46,7 +48,8 @@ pause
 EOF
 
 Generate a raw .eml phishing message targeting Company.local with mismatched From / Return-Path headers, failed SPF/DMARC authentication results, and the Base64-encoded attachment:
-bash
+```
+```bash
 python3 - << 'EOF'
 import smtplib
 from email.message import EmailMessage
@@ -79,7 +82,10 @@ with smtplib.SMTP("192.168.56.101", 1025) as s:
 print("[+] Saved phish_lure_8841.eml and delivered to local Mailpit inbox.")
 EOF
 ```
-<img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com/user-attachments/assets/e0da1d91-241b-4ced-aadb-891ba75a2ac3" />
+
+<img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com/user-attachments/assets/e26be598-2d43-4c6d-abdf-549d5ba411c2" />
+
+
 ```
 
 🔍 Step 2: Static .eml Header, URL & Attachment Triage
@@ -113,7 +119,10 @@ Embedded URL
 Attachment Hash
 	Invoice_Q4_2026.bat	a04f723dd67a132e3052109ece82c74a9558a893203dbf26b98b7225bfeca824 Executable batch script masquerading as a financial document
 ```
+
 <img width="1440" height="567" alt="image" src="https://github.com/user-attachments/assets/4f332051-7f5a-465a-a573-40e11add40a7" />
+
+
 ```
 
 💻 Step 3: Simulate User Execution on Win-DC01
@@ -122,7 +131,12 @@ To verify how endpoint telemetry captures a user clicking the lure:
 1. On Win-DC01 (192.168.56.10), open a browser and navigate to http://192.168.56.101:8025.
 2. Open the phishing email, download Invoice_Q4_2026.bat to C:\Users\Administrator\Downloads\, and double-click it to run.
 3. Observe the simulated cmd.exe -> powershell.exe execution chain and DNS query (c2-update-check.company.local).
+
+```
+
 📸 Screenshot 3 — Endpoint Lure Execution: Capture the Win-DC01 desktop showing the downloaded .bat attachment executing from the user's Downloads folder.
+
+```
 
 🚨 Step 4: Hunt & Correlate Telemetry in Wazuh SIEM
 
@@ -137,7 +151,7 @@ data.win.system.eventID: "11" AND data.win.eventdata.targetFilename: *Invoice_Q4
 
 # 3. Search for the outbound DNS query (Sysmon Event ID 22)
 data.win.system.eventID: "22" AND data.win.eventdata.queryName: *c2-update-check.company.local*
-Use code with caution.
+
 
 MITRE ATT&CK Mapping
 
@@ -151,9 +165,14 @@ Execution
 	T1059.001	Command and Scripting Interpreter: PowerShell	cmd.exe spawning powershell.exe -NoProfile -WindowStyle Hidden
 Command & Control
 	T1071.004	Application Layer Protocol: DNS	powershell.exe querying c2-update-check.company.local (Sysmon ID 22)
+	
 ```
+
 📸 Screenshot 4 — Wazuh Process Tree & Telemetry: Capture the Wazuh Threat Hunting event view expanded to show the ParentImage (cmd.exe), Image (powershell.exe), and CommandLine arguments on Win-DC01.
+
 ```
+
+
 📋 Step 5: SOC Tier 2 Escalation Summary
 
 text
@@ -167,7 +186,9 @@ Severity: High | Status: Contained (Isolated Lab)
    - Quarantined Invoice_Q4_2026.bat (SHA-256: <RECORD_SHA256_HASH>) from Downloads.
    - Blocked sender IP 198[.]51[.]100[.]42, domain unverified-sender-99[.]xyz, and C2 domain c2-update-check[.]company[.]local.
    - Escalated to Tier 2 for automated IOC enrichment and credential-exposure hunting (Guide 12).
+   
 ```
+
 
 🔧 Troubleshooting & Lessons Learned
 
