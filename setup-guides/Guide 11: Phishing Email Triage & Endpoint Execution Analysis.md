@@ -79,7 +79,8 @@ with smtplib.SMTP("192.168.56.101", 1025) as s:
 print("[+] Saved phish_lure_8841.eml and delivered to local Mailpit inbox.")
 EOF
 
-📸 Screenshot 1 — Mailpit Phishing Lure Delivery: Open http://192.168.56.101:8025 in your browser and capture the Mailpit Web UI showing the delivered email (URGENT: Overdue Q4 Wire Transfer Verification #8841) with the attachment visible.
+<img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com/user-attachments/assets/e0da1d91-241b-4ced-aadb-891ba75a2ac3" />
+
 
 🔍 Step 2: Static .eml Header, URL & Attachment Triage
 
@@ -110,9 +111,10 @@ Originating IP
 Embedded URL
 	http://198.51.100	hxxp://198[.]51[.]100[.]42/auth/login?session=8841	Direct IP-hosted credential harvesting URI
 Attachment Hash
-	Invoice_Q4_2026.bat	<RECORD_SHA256_HASH>	Executable batch script masquerading as a financial document
+	Invoice_Q4_2026.bat	a04f723dd67a132e3052109ece82c74a9558a893203dbf26b98b7225bfeca824 Executable batch script masquerading as a financial document
 
-📸 Screenshot 2 — Static .eml Header & IOC Extraction: Capture your Kali terminal output showing the extracted headers (spf=fail, dmarc=fail, Reply-To mismatch), defanged URL, and sha256sum hash.
+<img width="1440" height="567" alt="image" src="https://github.com/user-attachments/assets/4f332051-7f5a-465a-a573-40e11add40a7" />
+
 
 💻 Step 3: Simulate User Execution on Win-DC01
 
