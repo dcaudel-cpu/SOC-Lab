@@ -78,9 +78,9 @@ with smtplib.SMTP("192.168.56.101", 1025) as s:
 
 print("[+] Saved phish_lure_8841.eml and delivered to local Mailpit inbox.")
 EOF
-
+```
 <img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com/user-attachments/assets/e0da1d91-241b-4ced-aadb-891ba75a2ac3" />
-
+```
 
 🔍 Step 2: Static .eml Header, URL & Attachment Triage
 
@@ -112,9 +112,9 @@ Embedded URL
 	http://198.51.100	hxxp://198[.]51[.]100[.]42/auth/login?session=8841	Direct IP-hosted credential harvesting URI
 Attachment Hash
 	Invoice_Q4_2026.bat	a04f723dd67a132e3052109ece82c74a9558a893203dbf26b98b7225bfeca824 Executable batch script masquerading as a financial document
-
+```
 <img width="1440" height="567" alt="image" src="https://github.com/user-attachments/assets/4f332051-7f5a-465a-a573-40e11add40a7" />
-
+```
 
 💻 Step 3: Simulate User Execution on Win-DC01
 
@@ -151,9 +151,9 @@ Execution
 	T1059.001	Command and Scripting Interpreter: PowerShell	cmd.exe spawning powershell.exe -NoProfile -WindowStyle Hidden
 Command & Control
 	T1071.004	Application Layer Protocol: DNS	powershell.exe querying c2-update-check.company.local (Sysmon ID 22)
-
+```
 📸 Screenshot 4 — Wazuh Process Tree & Telemetry: Capture the Wazuh Threat Hunting event view expanded to show the ParentImage (cmd.exe), Image (powershell.exe), and CommandLine arguments on Win-DC01.
-
+```
 📋 Step 5: SOC Tier 2 Escalation Summary
 
 text
@@ -167,7 +167,7 @@ Severity: High | Status: Contained (Isolated Lab)
    - Quarantined Invoice_Q4_2026.bat (SHA-256: <RECORD_SHA256_HASH>) from Downloads.
    - Blocked sender IP 198[.]51[.]100[.]42, domain unverified-sender-99[.]xyz, and C2 domain c2-update-check[.]company[.]local.
    - Escalated to Tier 2 for automated IOC enrichment and credential-exposure hunting (Guide 12).
-
+```
 
 🔧 Troubleshooting & Lessons Learned
 
