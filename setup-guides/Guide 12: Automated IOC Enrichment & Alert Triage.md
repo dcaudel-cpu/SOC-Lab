@@ -168,11 +168,14 @@ Open **Wazuh Dashboard** (`https://192.168.56.101`) → **Threat Hunting → Eve
 # 1. Benign Baseline Noise: Routine Windows SYSTEM process telemetry
 agent.name: "Win-DC01" AND rule.id: "100100" AND *SYSTEM*
 
+```
 <img width="2406" height="1235" alt="Screenshot 2026-12-23 001311" src="https://github.com/user-attachments/assets/3481e615-44f9-458a-ba1f-f4035b05cba4" />
 
+```
 # 2. High-Fidelity True Positive: User-context hidden PowerShell execution
 agent.name: "Win-DC01" AND *WindowStyle*
 
+```
 <img width="2394" height="838" alt="Screenshot 2026-12-23 001456" src="https://github.com/user-attachments/assets/331c5fea-2724-47bf-8907-2f8cebcbbb95" />
 
 ```
