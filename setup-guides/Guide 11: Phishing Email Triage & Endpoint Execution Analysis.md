@@ -142,7 +142,8 @@ print("[+] Saved phish_lure_8841.eml and delivered to local Webmail inbox.")
 EOF
 ```
 
-<img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com" />
+<img width="1633" height="315" alt="image" src="https://github.com/user-attachments/assets/4a352b77-79e3-4fac-b370-d6f1d2b3b630" />
+
 
 ---
 
@@ -173,7 +174,9 @@ sha256sum Invoice_Q4_2026.bat
 | **Embedded URL** | `http://198.51.100` | `hxxp://198[.]51[.]100[.]42/auth/login?session=8841` | Direct IP-hosted credential harvesting URI |
 | **Attachment Hash** | `Invoice_Q4_2026.bat` | `a04f723dd67a132e3052109ece82c74a9558a893203dbf26b98b7225bfeca824` | Executable batch script masquerading as a financial document |
 
-<img width="1440" height="567" alt="image" src="https://github.com" />
+
+<img width="1173" height="904" alt="Screenshot 2026-12-22 225049" src="https://github.com/user-attachments/assets/ce375c39-ab26-45a1-902d-2473beb2abc5" />
+
 
 ---
 
@@ -185,7 +188,8 @@ To verify how endpoint telemetry captures a user clicking the lure:
 2. Open the phishing email, download `Invoice_Q4_2026.bat` to `C:\Users\Administrator\Downloads\`, and double-click it to run.
 3. Observe the simulated `cmd.exe` -> `powershell.exe` execution chain and DNS query (`c2-update-check.company.local`).
 
-> 📸 **Screenshot 3 — Endpoint Lure Execution:** Capture the `Win-DC01` desktop showing the downloaded `.bat` attachment executing from the user's `Downloads` folder.
+<img width="1139" height="709" alt="image" src="https://github.com/user-attachments/assets/c62235f7-1923-45e5-9378-d97772d8fccb" />
+
 
 ---
 
@@ -206,6 +210,7 @@ data.win.system.eventID: "11" AND data.win.eventdata.targetFilename: *Invoice_Q4
 data.win.system.eventID: "22" AND data.win.eventdata.queryName: *c2-update-check.company.local*
 ```
 
+
 ### MITRE ATT&CK Mapping
 
 | Stage | Technique ID | Technique Name | Telemetry Evidence |
@@ -215,7 +220,8 @@ data.win.system.eventID: "22" AND data.win.eventdata.queryName: *c2-update-check
 | **Execution** | `T1059.001` | Command and Scripting Interpreter: PowerShell | `cmd.exe` spawning `powershell.exe -NoProfile -WindowStyle Hidden` |
 | **Command & Control** | `T1071.004` | Application Layer Protocol: DNS | `powershell.exe` querying `c2-update-check.company.local` (`Sysmon ID 22`) |
 
-> 📸 **Screenshot 4 — Wazuh Process Tree & Telemetry:** Capture the Wazuh Threat Hunting event view expanded to show the `ParentImage` (`cmd.exe`), `Image` (`powershell.exe`), and `CommandLine` arguments on `Win-DC01`.
+<img width="1703" height="1020" alt="image" src="https://github.com/user-attachments/assets/af82b5e3-9c43-4ad7-8d06-316e0c0126b2" />
+
 
 ---
 
