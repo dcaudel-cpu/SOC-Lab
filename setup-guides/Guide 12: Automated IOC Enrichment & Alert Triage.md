@@ -153,7 +153,8 @@ chmod +x ~/phishing-lab/soc_ioc_triage.py
 python3 ~/phishing-lab/soc_ioc_triage.py
 ```
 
-> 📸 **Screenshot 1 — Automated Python IOC Enrichment Output:** Capture your Kali terminal displaying the JSON triage output (`risk_score: "100/100"`, `verdict: "TRUE POSITIVE - ESCALATE TO TIER 2"`, and the matched SHA-256 malware family).
+<img width="1594" height="1008" alt="image" src="https://github.com/user-attachments/assets/ce6d34ea-3ed9-412d-91ad-cbaa2e549ba6" />
+
 
 ---
 
@@ -164,11 +165,16 @@ A core Tier 1 SOC responsibility is separating legitimate domain/admin activity 
 Open **Wazuh Dashboard** (`https://192.168.56.101`) → **Threat Hunting → Events** and compare benign baseline noise against our enriched phishing telemetry:
 
 ```text
-# 1. Benign Baseline Noise: Normal Windows SYSTEM service/process telemetry
-agent.name: "Win-DC01" AND data.win.eventdata.user: "NT AUTHORITY\\SYSTEM"
+# 1. Benign Baseline Noise: Routine Windows SYSTEM process telemetry
+agent.name: "Win-DC01" AND rule.id: "100100" AND *SYSTEM*
 
-# 2. High-Fidelity True Positive: User-context hidden PowerShell spawned via cmd.exe
-agent.name: "Win-DC01" AND data.win.eventdata.commandLine: *-WindowStyle Hidden*
+<img width="2406" height="1235" alt="Screenshot 2026-12-23 001311" src="https://github.com/user-attachments/assets/3481e615-44f9-458a-ba1f-f4035b05cba4" />
+
+# 2. High-Fidelity True Positive: User-context hidden PowerShell execution
+agent.name: "Win-DC01" AND *WindowStyle*
+
+<img width="2394" height="838" alt="Screenshot 2026-12-23 001456" src="https://github.com/user-attachments/assets/331c5fea-2724-47bf-8907-2f8cebcbbb95" />
+
 ```
 
 ### SOC Alert Triage Decision Matrix
@@ -180,7 +186,6 @@ agent.name: "Win-DC01" AND data.win.eventdata.commandLine: *-WindowStyle Hidden*
 | **`cmd.exe` -> `powershell.exe -WindowStyle Hidden`** | `COMPANY\Administrator` | Spawned from `Downloads\Invoice_Q4_2026.bat` (`SHA-256` TI hit `99%`) | **True Positive (High)** — Escalate |
 | **DNS query to `c2-update-check.company.local`** | `powershell.exe` (child PID) | Matches phishing script payload + TI sinkhole indicator (`98%`) | **True Positive (High)** — Escalate |
 
-> 📸 **Screenshot 2 — Wazuh Alert Triage Comparison:** Capture the Wazuh Threat Hunting view showing filtered `Win-DC01` events distinguishing routine `SYSTEM` telemetry from the user-context hidden PowerShell execution.
 
 ---
 
