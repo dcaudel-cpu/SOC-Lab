@@ -144,7 +144,8 @@ EOF
 ls -lh ~/phishing-lab/incident_report_8841.md && cat ~/phishing-lab/incident_report_8841.md
 ```
 
-> 📸 **Screenshot 3 — Incident Closure Report:** Capture the Kali terminal showing `incident_report_8841.md` saved and displayed in `~/phishing-lab`.
+<img width="1700" height="912" alt="image" src="https://github.com/user-attachments/assets/bb7937aa-1fae-4f91-8eab-a30137db123c" />
+
 
 ---
 
