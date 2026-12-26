@@ -38,6 +38,7 @@ Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
         Stop-Process -Id $_.ProcessId -Force
     }
 ```
+
 📸 Screenshot 1 — Process Inspection & Termination: Capture the Win-DC01 PowerShell terminal showing the process command line audit and termination output.
 
 ---
@@ -64,14 +65,21 @@ foreach ($entry in $sinkholeEntries) {
 }
 ipconfig /flushdns
 
+```
 # 2. Block outbound traffic to the phishing C2 IP (198.51.100.42)
+
+```Powershell
 New-NetFirewallRule -DisplayName "IR-Block-Phish-C2-198.51.100.42" `
     -Direction Outbound `
     -RemoteAddress 198.51.100.42 `
     -Action Block `
     -Profile Any
 
+```
+
 # 3. Verify containment rules and hosts entries
+
+```Powershell
 Get-NetFirewallRule -DisplayName "IR-Block-Phish-C2*" | Select-Object DisplayName, Enabled, Direction, Action
 Get-Content $hostsPath | Select-Object -Last 5
 
