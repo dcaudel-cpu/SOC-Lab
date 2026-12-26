@@ -189,7 +189,7 @@ agent.name: "Win-DC01" AND *WindowStyle*
 | **`cmd.exe` -> `powershell.exe -WindowStyle Hidden`** | `COMPANY\Administrator` | Spawned from `Downloads\Invoice_Q4_2026.bat` (`SHA-256` TI hit `99%`) | **True Positive (High)** — Escalate |
 | **DNS query to `c2-update-check.company.local`** | `powershell.exe` (child PID) | Matches phishing script payload + TI sinkhole indicator (`98%`) | **True Positive (High)** — Escalate |
 
-```
+
 ---
 
 ## 📋 Step 4: Enriched Tier 2 Handoff Artifact (`triage_report_8841.json`)
