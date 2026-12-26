@@ -24,13 +24,17 @@ This guide documents Tier 2/Tier 3 incident response actions inside the isolated
 
 Open an **Administrator PowerShell** prompt on `Win-DC01` (`192.168.56.10`) to inspect active `powershell.exe` and `cmd.exe` command lines and terminate any hidden execution spawned from the phishing lure:
 
-```powershell
+---
 # 1. Inspect running PowerShell and CMD processes with full command lines
+```
 Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'cmd.exe'" |
     Select-Object ProcessId, ParentProcessId, Name, CommandLine |
     Format-Table -Wrap -AutoSize
+```
 
 # 2. Terminate hidden PowerShell processes matching the phishing payload
+
+```
 Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" |
     Where-Object { $_.CommandLine -match "WindowStyle|c2-update-check|Invoice_Q4_2026" } |
     ForEach-Object {
