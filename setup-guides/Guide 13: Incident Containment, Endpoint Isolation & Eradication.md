@@ -121,7 +121,8 @@ agent.name: "Win-DC01" AND (rule.id: "100100" OR *IR_Quarantine* OR *hosts*)
 | **Eradication** | `Invoice_Q4_2026.bat` (`SHA-256: a04f723d...`) | Hashed and moved to `C:\IR_Quarantine` | Verified via `Get-FileHash` |
 | **Persistence Audit** | Registry `Run` keys & Scheduled Tasks | Audited `HKCU`/`HKLM` Run keys and non-Microsoft tasks | No unauthorized entries found |
 
-> 📸 **Screenshot 2 — Wazuh Post-Containment Telemetry:** Capture the Wazuh Events timeline showing the containment commands executing and alert activity returning to baseline.
+<img width="1715" height="790" alt="image" src="https://github.com/user-attachments/assets/d0ae6d15-75d8-416e-992e-7e742e991fbb" />
+
 
 ---
 
