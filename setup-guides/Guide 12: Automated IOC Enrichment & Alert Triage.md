@@ -178,7 +178,7 @@ agent.name: "Win-DC01" AND *WindowStyle*
 ```
 <img width="2394" height="838" alt="Screenshot 2026-12-23 001456" src="https://github.com/user-attachments/assets/331c5fea-2724-47bf-8907-2f8cebcbbb95" />
 
-```
+
 
 ### SOC Alert Triage Decision Matrix
 
@@ -200,7 +200,8 @@ Verify the generated JSON report on Kali so it can be attached directly to a cas
 ls -lh ~/phishing-lab/triage_report_8841.json
 ```
 
-> 📸 **Screenshot 3 — Saved JSON Triage Artifact:** Capture the terminal showing `triage_report_8841.json` saved alongside `phish_lure_8841.eml` in `~/phishing-lab`.
+<img width="1716" height="448" alt="image" src="https://github.com/user-attachments/assets/be794283-11b2-4aee-b9ac-2f56d2d35c14" />
+
 
 ---
 
