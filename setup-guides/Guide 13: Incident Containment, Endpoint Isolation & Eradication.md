@@ -91,7 +91,14 @@ Get-ScheduledTask | Where-Object { $_.TaskPath -notlike "\Microsoft\*" } |
     Select-Object TaskName, TaskPath, State | Format-Table -AutoSize
 ```
 
-> 📸 **Screenshot 1 — `Win-DC01` Containment & Eradication:** Capture the Administrator PowerShell output showing the process audit, active firewall block rule, updated `hosts` sinkhole entries, SHA-256 quarantine confirmation, and clean persistence audit.
+<img width="1460" height="182" alt="image" src="https://github.com/user-attachments/assets/88ee3f09-cc9c-4349-9396-44babca19a98" />
+
+<img width="1445" height="493" alt="image" src="https://github.com/user-attachments/assets/f964842c-2831-4313-af06-4cbe0008ad5e" />
+
+<img width="1472" height="692" alt="image" src="https://github.com/user-attachments/assets/ac73fbd8-252f-4a9b-92fb-e8a941f4a41d" />
+
+
+
 
 ---
 
